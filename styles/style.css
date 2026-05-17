@@ -1,0 +1,98 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--bg-color);
+}
+
+.heart text {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.heart-wrap {
+  position: relative;
+  width: 220mm;
+  height: 297mm;
+}
+
+.heart-glow {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  transform: scale(0.95);
+
+  background: radial-gradient(circle,
+    rgba(255 77 109 / 0.6),
+    transparent 70%
+  );
+
+  filter: blur(20px);
+
+  transition: opacity 2s ease, transform 2s ease;
+}
+
+/* появление */
+
+.heart-glow.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* пульс */
+
+.heart-glow.active {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+
+
+.bg-float {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.float-text {
+  position: absolute;
+  color: rgba(255 77 109 / 0.35);
+  font-size: 14px;
+  font-family: sans-serif;
+  white-space: nowrap;
+
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+  
+  100% {
+    transform: translateY(-120vh) scale(1.2);
+    opacity: 0;
+  }
+}
